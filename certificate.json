@@ -1,0 +1,78 @@
+{
+  "precision_bits": 192,
+  "table2": [
+    {
+      "group": "A",
+      "cells": 61,
+      "v": 1.21,
+      "rho": 0.79,
+      "worst_cell": [
+        40,
+        15,
+        0
+      ],
+      "pair": [
+        0.25,
+        1.7
+      ],
+      "risk_upper": 0.049666330374382665,
+      "all_levels_percent": 4.9667,
+      "one_level_percent": 6.9291,
+      "single_level_upper": 0.06929064405747926,
+      "excluded": 1.213,
+      "pairs": 779,
+      "fine_pairs": 6,
+      "min_lower": 0.0517590878417417
+    },
+    {
+      "group": "B",
+      "cells": 93,
+      "v": 0.81,
+      "rho": 0.79,
+      "worst_cell": [
+        80,
+        27,
+        0
+      ],
+      "pair": [
+        0.21,
+        1.85
+      ],
+      "risk_upper": 0.04965459507292857,
+      "all_levels_percent": 4.9655,
+      "one_level_percent": 5.2585,
+      "single_level_upper": 0.052584666989383785,
+      "excluded": 0.813,
+      "pairs": 779,
+      "fine_pairs": 6,
+      "min_lower": 0.05011711775777568
+    }
+  ],
+  "table3": {
+    "shortfall": [
+      0.3557547233452611,
+      0.3557547233452612
+    ],
+    "gain_lower": 0.31432999999893,
+    "rows": [
+      [
+        "Pointwise",
+        "0.8100",
+        "0.8100",
+        "0.6399"
+      ],
+      [
+        "Minimax current-state",
+        "0.4542",
+        "1.0941",
+        "0.3558"
+      ],
+      [
+        "Full recursion",
+        "0.8100",
+        "1.4499",
+        "0.0000"
+      ]
+    ]
+  }
+}
