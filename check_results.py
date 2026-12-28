@@ -1,4 +1,4 @@
-"""Compare archived or regenerated summaries with Tables 2 to 5. Standard library only."""
+"""Check Section 6.2, Table 1 and the paired comparisons in Section 7.2. Standard library only."""
 
 from pathlib import Path
 import csv
@@ -54,7 +54,7 @@ def check_certificate():
         ["0.4542", "1.0941", "0.3558"],
         ["0.8100", "1.4499", "0.0000"],
     ]
-    print("Tables 2 and 3 passed. Verified 154 cell records and 1,558 exclusions.")
+    print("Section 6.2 and auxiliary checks passed. Verified 154 cell records and 1,558 exclusions.")
 
 
 def check_simulation():
@@ -154,7 +154,7 @@ def check_simulation():
             )
             assert round(weight * change, 5) == reported
     print("Section 7 passed for both unrounded and six-decimal means.")
-    print("Tables 4 and 5 passed. Verified 128 input hashes and 52 simulation rows.")
+    print("Table 1 and supplementary simulation rows passed. Verified 128 input hashes and 52 simulation rows.")
 
 
 if __name__ == "__main__":

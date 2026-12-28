@@ -1,4 +1,4 @@
-"""Exact sample checks for the identities in Theorem 1, Proposition 2 and Proposition 10."""
+"""Exact sample checks for the identities in Theorem 1, Proposition 2 and the level refinement check."""
 
 from fractions import Fraction as F
 from itertools import product, combinations

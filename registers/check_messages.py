@@ -1,4 +1,4 @@
-"""Finite checks for Theorem 5. Run python -B check_messages.py.
+"""Auxiliary checks for the single-message problem. Run python -B check_messages.py.
 No input files. Uses numpy and scipy.optimize.linprog. A numerical check of
 decision inequalities on a grid does not prove the path-law equivalence.
 """

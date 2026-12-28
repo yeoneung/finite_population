@@ -1,4 +1,4 @@
-"""Reproduce the paired Euler statistics in Tables 4 and 5 and Fig. 1.
+"""Reproduce the paired Euler statistics in Table 1 and Fig. 1.
 
 Run with Python 3 and NumPy 2.5.2. The optional first argument is the number
 of worker processes. Only local files are used. All inputs are synthetic.

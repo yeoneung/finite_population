@@ -46,6 +46,15 @@ def check():
             print('minimax lower, scaled by alphabet size',lo)
             assert lo>q('.3502') and lo/2>q('.1')
             assert fixed<q('31.362') and timed<q('17.419')
+            assert k*I*sum(E**i/r**(i+1) for i in range(7))<q('.729')
+            sharp=top*sum((1-r**i)*r**(7-i) for i in range(1,8))
+            B=cost=arb(0)
+            for i in range(7):
+                B=r*(B+(q('.8108') if not i else bplus))
+                cost=r*cost+B
+            assert q('11.550')<sharp<q('11.551')
+            assert q('11.028')<cost<q('11.029')
+            print('Refined time grid, with initial bound',sharp,cost)
             assert timed/256<q('.0681')
         else:
             assert fixed/256<q('.11615') and timed/256<q('.06627')
@@ -56,9 +65,9 @@ def check():
     sigma0=q('.209030')
     sd=((sigma**2/8192+sigma0**2)*F(q('1.6'),delta)).sqrt()
     assert sd<q('.07039')
-    assert q('1.8')+q('1.66')*g<q('2.025')
+    assert v-k*(q('.65')+q('1.66')*g)>q('.4492')
     assert v+k*(q('.024')+q('.7')*g)<q('.85291')<q('1.5')-star*v
-    prob=1-tail(q('.024')/q('.07039'))-tail(q('1.8')/q('.07039'))
+    prob=1-tail(q('.024')/q('.07039'))-tail(q('.65')/q('.07039'))
     assert prob>q('.6334')
     assert (q('1.21')-q('1.5')+star*q('1.21'))/k>q('1.69')
     assert q('.3502')/4>q('.07')>q('.0681')

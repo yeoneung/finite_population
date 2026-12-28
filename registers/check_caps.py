@@ -5,9 +5,9 @@ No files, paths, external data or network access are needed. The inputs below
 are the group B square indices and designs from certified_cells.csv. All
 bounds are recomputed rather than taken from that table.
 
-The check uses Lemmas 7 and 8's residual and counting estimates, applied to
-positive open-loop kernels, and one Brownian chord. It does not apply
-Theorem 10 to a controller outside that theorem's hypotheses. See Section 7.6.
+The calculation uses the residual and counting estimates of Lemmas A.1 and B.1,
+positive open-loop kernels and one Brownian chord. Appendix C.4 gives this
+separate verification for a schedule outside the scope of Theorem B.3.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -164,7 +164,7 @@ def spread_bound():
 
 
 def counts(mu,L):
-    # Section 6.2 at a single level, using just the Chernoff factor.
+    # Single level in Appendix C.4 with the Chernoff factor alone.
     shift,ell,theta,eta=a('.07'),a('.01'),a('.0018'),a('.00002')
     x=(1-z)/sigma
     xl=(L-z)/sigma

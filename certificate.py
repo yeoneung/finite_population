@@ -1,4 +1,4 @@
-"""Reproduce Tables 2 and 3 and the intercept exclusions in Section 6.
+"""Reproduce the risk calculations of Section 6.2 and extra design checks.
 
 Run without Python's optimization flag. Assertions check interval decisions.
 All inputs are specified in the manuscript. No reference table is read.
@@ -69,7 +69,7 @@ def certify(g, idx, vertices, Q, P):
 
 
 def exclude(g, vertices, Q, P):
-    """Proposition 10. Relax the domain and keep only lower-sum terms."""
+    """For the intercept screen, relax the domain and keep only lower-sum terms."""
     r = Ref(g, Q, P)
     B, BM = bounds(vertices, Q, P)
     w = A(F(CAP[g] + 3, 1000)) + B + ch + r.delta * (BM + A(".05"))
@@ -96,7 +96,7 @@ def exclude(g, vertices, Q, P):
     raise ArithmeticError((g, Q, P, loss))
 
 
-def table3(r_min):
+def auxiliary_single_step(r_min):
     v, rho = A(".810"), A(".79")
     excess = rho * v
     gap = excess / (1 + r_min)
@@ -106,7 +106,7 @@ def table3(r_min):
         ("Minimax current-state", v - gap, v + excess - gap, gap),
         ("Full recursion", v, v + excess, arb(0)),
     ]
-    # Section 6.5 uses an upper bound on the standard deviation of the mean.
+    # This extra single-step calculation uses an upper bound on the standard deviation of the mean.
     noise = Ref(1, 55, 170)
     sd = (noise.var * f(A("1.6"), A(".125"))).sqrt()
     assert sd < A(".07039")
@@ -136,6 +136,7 @@ def write_csv(filename, rows):
 
 
 def main():
+    # Historical JSON field names are retained for file compatibility.
     summary = {"precision_bits": ctx.prec, "table2": []}
     selected = []
     rejected = []
@@ -171,7 +172,7 @@ def main():
         summary["table2"].append(row)
         selected.extend(results)
         rejected.extend(low)
-    summary["table3"] = table3(Ref(1, 55, 170).r)
+    summary["table3"] = auxiliary_single_step(Ref(1, 55, 170).r)
     print(summary["table3"])
     write_csv("certified_cells.csv", selected)
     write_csv("excluded_pairs.csv", rejected)

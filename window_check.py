@@ -1,4 +1,4 @@
-"""Exact-arithmetic checks on the deterministic recursions of Corollary 5.
+"""Exact-arithmetic checks on auxiliary deterministic one-message recursions.
 
 This checks algebra and clipping on a finite grid. Equivalence of path laws
 and the positive-probability assumption are analytical parts of the argument.

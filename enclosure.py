@@ -57,7 +57,7 @@ def roots(a, b, c):
 
 
 def bounds(V, Q, P):
-    """Enclose the one-sided and averaged drift residuals from Section 6.2."""
+    """Enclose the one-sided and averaged drift residuals from Appendix C.2."""
     L = A(F(P, 100))
     q = F(Q, 100)
     M = A(".9")
@@ -141,7 +141,7 @@ class Ref:
         self.spread = (-z * S).exp() + drift(arb(0)).max(drift(S)).max(drift(u))
 
     def count(self, z):
-        """Private excursions and binomial prefactor in Lemma 7."""
+        """Private excursions and binomial prefactor in Appendix B.2."""
         s = self.s
         x = (self.L - z) / s - A(".01")
         u = self.u
