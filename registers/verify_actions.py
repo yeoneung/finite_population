@@ -79,6 +79,11 @@ def check_data():
         data=z['data']
     assert data.shape==(1000,2,13,9) and np.isfinite(data).all()
     assert data[:,:,5:].min()>=0 and data[:,:,5:].max()<=1.5
+    # Under full requests, u < U makes r * max(0, c + b - u) zero.
+    # Starting from c=0, Pointwise therefore matches every command by induction.
+    full=data[:,:,5:,sim.labels.index('full/exact')]
+    assert full.shape==(1000,2,8) and np.all(full<sim.U)
+    print('Persistent demand, commands strictly below U on both meshes',full.size)
     assert np.max(np.abs(((data[:,:,5:]+.01)**2).mean(axis=2)-data[:,:,3]))<1e-12
     for mesh,hits in [(0,[11,10,12,1,10,10,1,1,0]),(1,[10,10,12,1,10,10,1,1,0])]:
         block=data[:,mesh]

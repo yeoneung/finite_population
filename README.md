@@ -16,7 +16,9 @@ This repository contains the numerical inputs, implementations, checks and paire
 
 ## Scope and expected checks
 
-Group B uses the comparison interval [0.4492, 1.1708]. At command tolerance 0.07 one request of unknown time and size needs four values for uniform accuracy and two for joint success at 95%. If the only call is known to come at update seven, the minimum available amount exceeds the actuator limit. Two arbitrary initial requests require exactly six values under either criterion. For eight arbitrary requests the bounds are 10–128 values for uniform accuracy and 10–64 for the joint criterion.
+The memory bounds apply to governors that preserve the response comparisons on eligible histories. Group B uses the interval [0.4492, 1.1708] and eight updates. Only the index counts toward the bit budget, and the online rules assume exact real arithmetic. At command tolerance 0.07 one request of unknown time and size needs four values for uniform accuracy and two for joint success at 95%. If the only call is known to come at update seven, the minimum available amount exceeds the actuator limit. Two arbitrary initial requests require exactly six values under either criterion. For eight arbitrary requests the bounds are 10–128 values for uniform accuracy and 10–64 for the joint criterion.
+
+For the first two requests, both criteria require exactly six values throughout [0.0615, 0.07004) and exactly three bits throughout [0.0466, 0.0875). The interval calculations in `check_profile.py` certify these ranges. For persistent demand, `verify_actions.py` checks that all 16,000 unrounded commands on the two meshes are below the actuator limit. The record stays at zero, so Pointwise and Unrounded share a row in Table 2.
 
 The calculation with lower endpoint zero in `check_profile.py` is a separate sensitivity test. The historical JSON fields `table2` and `table3` in `certificate.json` store the certificate summary and an auxiliary single-step calculation. For the paired experiment in Table 2 use `registers/paired.npz`.
 

@@ -109,10 +109,15 @@ def certify():
     print('Nonsaturation lower bounds',p,p2)
     chi=k*F(a('.5'),delta)
     assert r+chi<1
-    five=r*v/(5*(1+r+chi))
-    six=r*beta/(6*(1+r))+w
-    assert five>a('.07004')>e and six<a('.06149')<e and r*v/(6*(1+r))<a('.06')
-    print('Two-request lower and upper bounds',five,six)
+    # On the test plant, n values fail strictly below excluded(n).
+    # The construction for the full uncertainty set succeeds from sufficient(n).
+    def excluded(n):return r*v/(n*(1+r+chi))
+    def sufficient(n):return r*beta/(n*(1+r))+w
+    assert sufficient(6)<a('.06149')<a('.0615')<e<a('.07004')<excluded(5)
+    assert sufficient(8)<a('.0466')<e<a('.0875')<excluded(4)
+    assert r*v/(6*(1+r))<a('.06')
+    print('Two requests, six values on [0.0615, 0.07004)',sufficient(6),excluded(5))
+    print('Two requests, three bits on [0.0466, 0.0875)',sufficient(8),excluded(4))
 
 
 def implementation_test():
